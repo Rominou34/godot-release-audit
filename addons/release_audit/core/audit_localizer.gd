@@ -1,0 +1,66 @@
+extends RefCounted
+
+const MESSAGES := {
+	"en": {
+		"broken_main_scene": "The configured main scene does not exist: {path}",
+		"broken_resource_path": "The referenced resource does not exist: {path}",
+		"editor_initial_summary": "Run an audit to check project resources.",
+		"editor_location": "Location",
+		"editor_message": "Message",
+		"editor_run_audit": "Run Audit",
+		"editor_rule": "Rule",
+		"editor_severity": "Severity",
+		"editor_summary": "Scanned {files} files. {errors} error(s), {warnings} warning(s).",
+		"invalid_project_config": "Godot could not parse project.godot.",
+		"invalid_project_root": "No project.godot file was found in the selected project root.",
+		"missing_main_scene": "No main scene is configured.",
+		"report_counts": "Errors: {errors}  Warnings: {warnings}",
+		"report_scanned_files": "Scanned files: {files}",
+		"report_title": "Release Audit",
+		"severity_error": "ERROR",
+		"severity_info": "INFO",
+		"severity_warning": "WARNING",
+		"unreadable_resource": "Godot could not read this resource file.",
+	},
+	"fr": {
+		"broken_main_scene": "La scène principale configurée n'existe pas : {path}",
+		"broken_resource_path": "La ressource référencée n'existe pas : {path}",
+		"editor_initial_summary": "Lancez un audit pour vérifier les ressources du projet.",
+		"editor_location": "Emplacement",
+		"editor_message": "Message",
+		"editor_run_audit": "Lancer l'audit",
+		"editor_rule": "Règle",
+		"editor_severity": "Gravité",
+		"editor_summary": "{files} fichiers analysés. {errors} erreur(s), {warnings} avertissement(s).",
+		"invalid_project_config": "Godot n'a pas pu analyser project.godot.",
+		"invalid_project_root": "Aucun fichier project.godot n'a été trouvé dans la racine du projet sélectionnée.",
+		"missing_main_scene": "Aucune scène principale n'est configurée.",
+		"report_counts": "Erreurs : {errors}  Avertissements : {warnings}",
+		"report_scanned_files": "Fichiers analysés : {files}",
+		"report_title": "Audit de version",
+		"severity_error": "ERREUR",
+		"severity_info": "INFO",
+		"severity_warning": "AVERTISSEMENT",
+		"unreadable_resource": "Godot n'a pas pu lire ce fichier de ressource.",
+	},
+}
+
+static var preferred_locale := ""
+
+
+static func set_locale(locale: String) -> void:
+	preferred_locale = locale
+
+
+static func text(key: String, values: Dictionary = {}) -> String:
+	var language := _language()
+	var messages: Dictionary = MESSAGES.get(language, MESSAGES["en"])
+	var template := str(messages.get(key, MESSAGES["en"].get(key, key)))
+	return template.format(values)
+
+
+static func _language() -> String:
+	var locale := preferred_locale
+	if locale.is_empty():
+		locale = TranslationServer.get_locale()
+	return locale.replace("-", "_").get_slice("_", 0).to_lower()

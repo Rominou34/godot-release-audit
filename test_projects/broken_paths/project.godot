@@ -1,0 +1,10 @@
+config_version=5
+
+[application]
+
+config/name="Broken Paths Fixture"
+run/main_scene="res://missing_main_scene.tscn"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/release_audit/plugin.cfg")
