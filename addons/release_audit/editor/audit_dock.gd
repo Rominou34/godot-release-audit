@@ -6,7 +6,8 @@ const AuditLocalizer = preload("res://addons/release_audit/core/audit_localizer.
 const AuditRunner = preload("res://addons/release_audit/core/audit_runner.gd")
 const LOCATION_COLUMN := 2
 
-var summary_label: Label
+var summary_label: RichTextLabel
+var finished_label: Label
 var findings_tree: Tree
 
 
@@ -20,10 +21,16 @@ func _ready() -> void:
 	toolbar.add_child(run_button)
 	add_child(toolbar)
 
-	summary_label = Label.new()
-	summary_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	summary_label = RichTextLabel.new()
+	summary_label.bbcode_enabled = true
+	summary_label.fit_content = true
+	summary_label.scroll_active = false
 	summary_label.text = AuditLocalizer.text("editor_initial_summary")
 	add_child(summary_label)
+
+	finished_label = Label.new()
+	finished_label.visible = false
+	add_child(finished_label)
 
 	findings_tree = Tree.new()
 	findings_tree.columns = 4
@@ -44,12 +51,11 @@ func _ready() -> void:
 
 
 func _run_audit() -> void:
+	var started := Time.get_ticks_usec()
 	var report = AuditRunner.new().run(ProjectSettings.globalize_path("res://").simplify_path())
-	summary_label.text = AuditLocalizer.text("editor_summary", {
-		"files": report.scanned_files,
-		"errors": report.count_by_severity(AuditFinding.Severity.ERROR),
-		"warnings": report.count_by_severity(AuditFinding.Severity.WARNING),
-	})
+	var errors: int = report.count_by_severity(AuditFinding.Severity.ERROR)
+	var warnings: int = report.count_by_severity(AuditFinding.Severity.WARNING)
+	summary_label.text = _summary_text(report.scanned_files, errors, warnings)
 
 	findings_tree.clear()
 	var root := findings_tree.create_item()
@@ -69,6 +75,32 @@ func _run_audit() -> void:
 			item.set_tooltip_text(LOCATION_COLUMN, location + "\n" + AuditLocalizer.text("editor_open_script"))
 		item.set_text(3, finding.message)
 
+	var datetime := Time.get_datetime_dict_from_system()
+	var completed := "%04d/%02d/%02d %02d:%02d:%02d" % [
+		datetime.year, datetime.month, datetime.day,
+		datetime.hour, datetime.minute, datetime.second,
+	]
+	var duration := (Time.get_ticks_usec() - started) / 1000000.0
+	finished_label.text = AuditLocalizer.text("editor_finished", {
+		"time": completed,
+		"duration": "%.2f" % duration,
+	})
+	finished_label.visible = true
+
+
+func _summary_text(files: int, errors: int, warnings: int) -> String:
+	var error_text := AuditLocalizer.text("editor_error_count", {"count": errors})
+	var warning_text := AuditLocalizer.text("editor_warning_count", {"count": warnings})
+	if errors > 0:
+		error_text = "[color=#ff6b6b]%s[/color]" % error_text
+	if warnings > 0:
+		warning_text = "[color=#f2cc60]%s[/color]" % warning_text
+	return AuditLocalizer.text("editor_summary", {
+		"files": files,
+		"errors": error_text,
+		"warnings": warning_text,
+	})
+
 
 func _open_location() -> void:
 	var item := findings_tree.get_selected()
@@ -83,7 +115,7 @@ func _open_location() -> void:
 func _open_script(file_path: String, line: int) -> void:
 	var path := "res://".path_join(file_path)
 	if not FileAccess.file_exists(path):
-		summary_label.text = AuditLocalizer.text("editor_missing_script", {"path": path})
+		summary_label.text = AuditLocalizer.text("editor_missing_script", {"path": path}).replace("[", "[lb]")
 		return
 
 	var script := load(path) as Script

@@ -1,0 +1,4 @@
+[gd_resource type="Resource" script_class="AuditFixtureData" format=3]
+
+[resource]
+shoot_sound = null

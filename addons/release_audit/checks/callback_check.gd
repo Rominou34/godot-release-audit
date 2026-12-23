@@ -1,3 +1,4 @@
+@tool
 extends "res://addons/release_audit/core/audit_check.gd"
 const CALLBACKS := ["_ready", "_enter_tree", "_exit_tree", "_process", "_physics_process",
 	"_input", "_shortcut_input", "_unhandled_input", "_unhandled_key_input"]

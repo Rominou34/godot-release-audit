@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="AuditFixtureChildData" format=3]
+
+[resource]
+reload_sound = ExtResource("reload")
+shoot_sound = ExtResource("shoot")
+optional_sound = ExtResource("optional")

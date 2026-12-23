@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://child.gd" id="script"]
+[ext_resource type="PackedScene" path="res://model.fbx" id="model"]
+
+[node name="Weapon" type="Node3D"]
+script = ExtResource("script")
+
+[node name="ShootTimer" type="Node3D" parent="."]
+
+[node name="Model" parent="." instance=ExtResource("model")]

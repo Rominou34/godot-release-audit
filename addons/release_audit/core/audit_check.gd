@@ -1,3 +1,4 @@
+@tool
 extends RefCounted
 
 const Finding = preload("res://addons/release_audit/core/audit_finding.gd")

@@ -1,3 +1,4 @@
+@tool
 extends "res://addons/release_audit/core/audit_check.gd"
 
 const EXTENSIONS := ["tscn", "tres", "gdshader"]
