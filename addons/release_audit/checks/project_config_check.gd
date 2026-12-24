@@ -29,3 +29,16 @@ func run(project_root: String, _files: Array[String], report) -> void:
 			Localizer.text("broken_main_scene", {"path": main_scene}),
 			"project.godot",
 		))
+
+	if not config.has_section("autoload"):
+		return
+	for singleton in config.get_section_keys("autoload"):
+		var value := str(config.get_value("autoload", singleton, ""))
+		var path := value.trim_prefix("*")
+		if path.begins_with("res://") and not FileAccess.file_exists(project_root.path_join(path.trim_prefix("res://"))):
+			report.add_finding(Finding.new(
+				Finding.Severity.ERROR,
+				"broken-autoload",
+				Localizer.text("broken_autoload", {"name": singleton, "path": path}),
+				"project.godot",
+			))

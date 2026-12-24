@@ -10,12 +10,15 @@ Checked items are implemented. Unchecked items are planned.
 ### Project configuration
 
 - [x] Missing or invalid configured main scene.
-- [ ] Literal input action names that are absent from the Input Map.
+- [x] Literal input action names used with supported `Input` methods that are
+  absent from the Input Map.
+- [x] Autoload entries pointing to missing project files.
 
 ### Resources and scenes
 
 - [x] Missing files referenced through `res://` paths in `.tscn`, `.tres`, and
   `.gdshader` files.
+- [x] Missing literal `res://` files passed to GDScript `load()` or `preload()`.
 - [x] Required exported resource properties with missing values, using explicit
   project-defined requirements.
 - [x] Recommended exported resource properties with missing values, using explicit
@@ -43,7 +46,8 @@ once, skips dot-prefixed entries, and runs each module in registration order.
 
 | Module | Findings | Scope |
 | --- | --- | --- |
-| [Project configuration](addons/release_audit/checks/project_config_check.gd) | `invalid-project-config`, `broken-main-scene` (errors), `missing-main-scene` (warning) | Reads `application/run/main_scene` from `project.godot`. |
+| [Project configuration](addons/release_audit/checks/project_config_check.gd) | `invalid-project-config`, `broken-main-scene`, `broken-autoload` (errors), `missing-main-scene` (warning) | Reads the main scene and autoload entries from `project.godot`. |
+| [Script literals](addons/release_audit/checks/script_literals_check.gd) | `broken-script-resource` (error), `missing-input-action` (warning) | Checks literal GDScript resource loads and supported `Input` calls. |
 | [Resource paths](addons/release_audit/checks/resource_path_check.gd) | `unreadable-resource`, `broken-resource-path` (errors) | Scans text line by line. Reports the referring file and line. |
 | [Inherited callbacks](addons/release_audit/checks/callback_check.gd) | `missing-super-callback` (warning) | Indexes `.gd` files first, then checks the nearest ancestor defining each callback. |
 | [Scene nodes](addons/release_audit/checks/scene_node_check.gd) | `missing-scene-node`, `scene-node-type` (errors) | Checks supported `@onready` node references against `.tscn` files and inherited scenes. |
@@ -53,6 +57,14 @@ Path checks verify literal `res://` paths. They do not resolve `uid://` referenc
 or validate resource contents. The callback check ignores empty parent methods
 and accepts `super(...)` or `super.method(...)` inside the override. It cannot
 determine whether the call executes on every code path.
+
+Script checks cover `load()` and `preload()` with a single literal `res://`
+argument, and direct `Input` action, strength, axis and vector methods with
+literal string or string-name arguments. Comments and unrelated strings are
+ignored. Dynamic expressions, escaped strings, multiline strings, other objects'
+methods, and actions registered at runtime cannot be verified. Missing actions
+are warnings for that reason; `ui_` actions are skipped because Godot supplies
+built-in UI actions. Autoload checks cover literal `res://` files, not UIDs.
 
 ### Scene node checks
 
@@ -162,6 +174,10 @@ Run `godot --headless --path . --script res://check_runtime_audit.gd` from the
 same directory to verify inherited scene nodes, node types, required properties,
 and invalid audit configuration. The fixtures are in `test_projects/runtime_cases`
 and `test_projects/invalid_config`.
+
+Run `godot --headless --path . res://check_literals.tscn` from the same directory
+to verify missing and valid autoloads, script resource paths, input actions,
+dynamic expressions, comments, and strings.
 
 Run `godot --headless --editor --path . -- --test-editor-audit` from the same
 directory to exercise the audit dock in the editor. The test exits after the

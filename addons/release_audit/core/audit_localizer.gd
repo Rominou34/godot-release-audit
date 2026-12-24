@@ -3,6 +3,9 @@ extends RefCounted
 
 const MESSAGES := {
 	"en": {
+		"broken_autoload": "Autoload {name} references a missing file: {path}",
+		"broken_script_resource": "The script loads a missing resource: {path}",
+		"missing_input_action": "Input action '{action}' is not defined in the Input Map. Check whether it is registered at runtime.",
 		"broken_main_scene": "The configured main scene does not exist: {path}",
 		"broken_resource_path": "The referenced resource does not exist: {path}",
 		"editor_initial_summary": "Run an audit to check project resources.",
@@ -35,6 +38,9 @@ const MESSAGES := {
 		"unreadable_resource": "Godot could not read this resource file.",
 	},
 	"fr": {
+		"broken_autoload": "L'autoload {name} référence un fichier introuvable : {path}",
+		"broken_script_resource": "Le script charge une ressource introuvable : {path}",
+		"missing_input_action": "L'action « {action} » est absente de l'Input Map. Vérifiez si elle est enregistrée à l'exécution.",
 		"broken_main_scene": "La scène principale configurée n'existe pas : {path}",
 		"broken_resource_path": "La ressource référencée n'existe pas : {path}",
 		"editor_initial_summary": "Lancez un audit pour vérifier les ressources du projet.",

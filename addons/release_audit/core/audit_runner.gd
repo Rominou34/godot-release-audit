@@ -8,6 +8,7 @@ const AuditReport = preload("res://addons/release_audit/core/audit_report.gd")
 
 const CHECKS := [
 	preload("res://addons/release_audit/checks/project_config_check.gd"),
+	preload("res://addons/release_audit/checks/script_literals_check.gd"),
 	preload("res://addons/release_audit/checks/resource_path_check.gd"),
 	preload("res://addons/release_audit/checks/callback_check.gd"),
 	preload("res://addons/release_audit/checks/scene_node_check.gd"),
