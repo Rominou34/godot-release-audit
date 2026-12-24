@@ -121,7 +121,7 @@ func _scene(path: String, visiting: Dictionary) -> Dictionary:
 				nodes[current].script = ""
 			elif line.strip_edges().begins_with("script ="):
 				# An inline or otherwise unresolved script replaces any inherited one.
-				nodes[current].script = ""
+				nodes[current].script = "<unknown>"
 	visiting.erase(path)
 	if not has_node:
 		return {}

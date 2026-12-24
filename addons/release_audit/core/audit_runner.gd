@@ -12,6 +12,9 @@ const CHECKS := [
 	preload("res://addons/release_audit/checks/resource_path_check.gd"),
 	preload("res://addons/release_audit/checks/callback_check.gd"),
 	preload("res://addons/release_audit/checks/scene_node_check.gd"),
+	preload("res://addons/release_audit/checks/scene_signal_check.gd"),
+	preload("res://addons/release_audit/checks/scene_type_check.gd"),
+	preload("res://addons/release_audit/checks/stale_resource_property_check.gd"),
 	preload("res://addons/release_audit/checks/required_resource_check.gd"),
 ]
 

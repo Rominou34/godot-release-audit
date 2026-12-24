@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://receiver.gd" id="1"]
+
+[node name="Root" type="Node"]
+script = ExtResource("1")
+
+[node name="Timer" type="Timer" parent="."]
+
+[connection signal="custom_signal" from="." to="." method="on_timeout"]
+[connection signal="timeout" from="Timer" to="." method="old_timeout"]
+[connection signal="old_signal" from="." to="." method="on_timeout"]

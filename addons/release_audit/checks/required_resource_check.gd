@@ -15,8 +15,10 @@ func run(project_root: String, files: Array[String], report) -> void:
 	if not FileAccess.file_exists(config_path):
 		return
 	var config := ConfigFile.new()
-	if config.load(config_path) != OK or not (config.has_section("required_resources") or config.has_section("recommended_resources")):
+	if config.load(config_path) != OK:
 		_config_error(report)
+		return
+	if not (config.has_section("required_resources") or config.has_section("recommended_resources")):
 		return
 	var rules := {}
 	for section in ["recommended_resources", "required_resources"]:

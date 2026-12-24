@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="FixtureResource" format=3]
+
+[ext_resource type="Script" path="res://data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://wrong_drop.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+dropped_model = ExtResource("2")
+old_name = "outdated"

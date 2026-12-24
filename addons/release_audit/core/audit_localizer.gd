@@ -3,6 +3,12 @@ extends RefCounted
 
 const MESSAGES := {
 	"en": {
+		"invalid_scene_type_rule": "Invalid scene type rule '{rule}': expected Class.property and a known class name.",
+		"stale_resource_property": "Serialized property {class_name}.{property} is not declared by the resource script. Check whether it was renamed or removed.",
+		"scene_root_type": "{class_name}.{property} refers to {scene}, whose root is not {expected}.",
+		"missing_signal_node": "Signal connection references missing node '{node}'.",
+		"missing_signal": "Node '{node}' ({type}) has no signal '{member}'.",
+		"missing_signal_method": "Node '{node}' ({type}) has no method '{member}'.",
 		"broken_autoload": "Autoload {name} references a missing file: {path}",
 		"broken_script_resource": "The script loads a missing resource: {path}",
 		"missing_input_action": "Input action '{action}' is not defined in the Input Map. Check whether it is registered at runtime.",
@@ -38,6 +44,12 @@ const MESSAGES := {
 		"unreadable_resource": "Godot could not read this resource file.",
 	},
 	"fr": {
+		"invalid_scene_type_rule": "Règle de type de scène « {rule} » invalide : indiquez Classe.propriété et un nom de classe connu.",
+		"stale_resource_property": "La propriété sérialisée {class_name}.{property} n'est pas déclarée par le script de ressource. Vérifiez si elle a été renommée ou supprimée.",
+		"scene_root_type": "{class_name}.{property} référence {scene}, dont la racine n'est pas de type {expected}.",
+		"missing_signal_node": "La connexion de signal référence le nœud introuvable « {node} ».",
+		"missing_signal": "Le nœud « {node} » ({type}) n'a pas de signal « {member} ».",
+		"missing_signal_method": "Le nœud « {node} » ({type}) n'a pas de méthode « {member} ».",
 		"broken_autoload": "L'autoload {name} référence un fichier introuvable : {path}",
 		"broken_script_resource": "Le script charge une ressource introuvable : {path}",
 		"missing_input_action": "L'action « {action} » est absente de l'Input Map. Vérifiez si elle est enregistrée à l'exécution.",

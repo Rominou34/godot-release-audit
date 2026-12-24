@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[node name="Root" type="Node"]
+
+[node name="Timer" type="Timer" parent="."]
+
+[connection signal="timeout" from="Timer" to="." method="queue_free"]
+[connection signal="missing_signal" from="Timer" to="." method="queue_free"]
+[connection signal="timeout" from="Timer" to="." method="missing_method"]
+[connection signal="timeout" from="Timer" to="Absent" method="missing_method"]
